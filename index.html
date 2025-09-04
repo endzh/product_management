@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Тестовое задание ExtJS - Управление товарами</title>
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/extjs/6.0.0/classic/theme-classic/resources/theme-classic-all.css">
+    <style>
+        .zero-quantity {
+            background-color: #ffcccc !important;
+            color: #cc0000 !important;
+            font-weight: bold;
+        }
+        .login-form {
+            margin: 100px auto;
+            width: 300px;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .login-title {
+            text-align: center;
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #15428b;
+        }
+    </style>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/extjs/6.0.0/ext-all.js"></script>
+    
+    <!-- Загружаем файлы приложения в правильном порядке -->
+    <script type="text/javascript" src="app/model/Product.js"></script>
+    <script type="text/javascript" src="app/store/Products.js"></script>
+    <script type="text/javascript" src="app/view/login/LoginWindow.js"></script>
+    <script type="text/javascript" src="app/view/main/MainWindow.js"></script>
+    <script type="text/javascript" src="app/view/product/ProductsGrid.js"></script>
+    <script type="text/javascript" src="app/view/window/ProductEditWindow.js"></script>
+    <script type="text/javascript" src="app/controller/AppController.js"></script>
+    <script type="text/javascript" src="app.js"></script>
+</head>
+<body>
+    <div id="login-container"></div>
+</body>
+</html>
