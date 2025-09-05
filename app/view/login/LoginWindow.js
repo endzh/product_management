@@ -32,7 +32,18 @@ Ext.define('ProductManagement.view.login.LoginWindow', {
             fieldLabel: 'Пароль',
             name: 'password',
             inputType: 'password',
-            emptyText: 'Введите пароль'
+            emptyText: 'Введите пароль',
+            enableKeyEvents: true,
+            listeners: {
+                keypress: function(field, e) {
+                    if (e.getKey() === e.ENTER) {
+                        var loginButton = field.up('form').down('button[text=Вход]');
+                        if (loginButton && !loginButton.disabled) {
+                            loginButton.fireEvent('click', loginButton);
+                        }
+                    }
+                }
+            }
         }],
         buttons: [{
             text: 'Вход',
