@@ -12,6 +12,17 @@ Ext.define('ProductManagement.view.main.MainWindow', {
     maximizable: true,
     closeAction: 'hide',
     
+    listeners: {
+        close: function(window) {
+            var loginWindow = Ext.ComponentQuery.query('loginwindow')[0];
+            if (loginWindow) {
+                loginWindow.show();
+                loginWindow.toFront();
+                loginWindow.down('form').getForm().reset();
+            }
+        }
+    },
+    
     tbar: [{
         text: 'Товары',
         iconCls: 'x-fa fa-cubes',
