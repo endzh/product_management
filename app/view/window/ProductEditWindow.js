@@ -12,7 +12,7 @@ Ext.define('ProductManagement.view.window.ProductEditWindow', {
     layout: 'fit',
     closeAction: 'hide',
     floating: true,
-    alwaysOnTop: true,
+    alwaysOnTop: 1000,
     
     items: [{
         xtype: 'form',
@@ -55,10 +55,37 @@ Ext.define('ProductManagement.view.window.ProductEditWindow', {
     
     buttons: [{
         text: 'Отмена',
-        handler: 'onCancelClick'
+        handler: function() {
+            this.up('window').hide();
+        }
     }, {
         text: 'Сохранить',
-        handler: 'onSaveClick'
+        handler: function() {
+            var form = this.up('window').down('form').getForm();
+            if (form.isValid()) {
+                var record = form.getRecord();
+                var newValues = form.getValues();
+                
+                var modified = false;
+                for (var field in newValues) {
+                    if (record.get(field) != newValues[field]) {
+                        modified = true;
+                        break;
+                    }
+                }
+                
+                if (modified) {
+                    Ext.Msg.confirm('Сохранение', 'Сохранить изменения?', function(btn) {
+                        if (btn === 'yes') {
+                            record.set(newValues);
+                            this.up('window').hide();
+                        }
+                    }, this);
+                } else {
+                    this.up('window').hide();
+                }
+            }
+        }
     }]
 });
 
