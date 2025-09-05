@@ -29,10 +29,15 @@ Ext.define('ProductManagement.view.product.ProductsGrid', {
             click: function(grid, cell, rowIndex, colIndex, e) {
                 e.stopEvent();
                 var record = grid.getStore().getAt(rowIndex);
-                // Создаем окно редактирования напрямую
-                var editWindow = Ext.create('ProductManagement.view.window.ProductEditWindow');
+                
+                var editWindow = Ext.ComponentQuery.query('producteditwindow')[0];
+                if (!editWindow) {
+                    editWindow = Ext.create('ProductManagement.view.window.ProductEditWindow');
+                }
+                
                 editWindow.down('form').getForm().loadRecord(record);
                 editWindow.show();
+                editWindow.toFront();
             }
         }
     }, {
